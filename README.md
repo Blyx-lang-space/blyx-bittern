@@ -1,10 +1,14 @@
-<img src="assets/logo.png" width="112" height="112" alt="Bittern logo">
+<img src="assets/logo.png" width="112" height="112" alt="A buff-and-brown striped bittern points its bill straight up.">
 
 # Bittern
 
 Plan the next migration only after history, fingerprints and dirty state agree. This Blyx workflow framework is part of the databases and migrations collection.
 
 A version number can match even when a previous migration changed. Check the applied prefix and recorded fingerprints before planning the next step. [Flyway, schema history table](https://documentation.red-gate.com/flyway/flyway-concepts/migrations/flyway-schema-history-table)
+
+## Editor extension
+
+Install **RahulChaube.blyx-bittern** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-bittern-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/bittern#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bittern-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bittern-starter-0.1.0.zip)
 
 ## Install and run
 
@@ -86,7 +90,7 @@ This release includes identical copies of both library modules so a tagged clone
 
 ## Verification and contributions
 
-The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-bittern/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-bittern/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The [artwork notice](assets/NOTICE.txt) records credits for earlier editions.
 
 ## Connect with Rahul Chaube
 
