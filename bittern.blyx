@@ -1,0 +1,55 @@
+use versionchain;
+use schemaguard;
+
+fn bittern_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn bittern_counts(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value >= 0.0 && value <= 9007199254740991.0 && value % 1.0 == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn bittern_compute(available: vector, applied: vector, expected: vector, actual: vector, dirty: f64) -> vector {
+    if dirty > 1.0 || len(expected) != len(applied) {
+        return [];
+    }
+    let chain = versionchain_prefix(available, applied);
+    let drift = schemaguard_drift(expected, actual);
+    if len(chain) == 0 || len(drift) == 0 {
+        return [];
+    }
+    let mut ready = 0;
+    if dirty == 0.0 && at(drift, 1) == 0.0 && at(chain, 1) > 0.0 {
+        ready = 1;
+    }
+    [ready, at(chain, 2), at(chain, 1), at(drift, 1)]
+}
+
+// Plan the next migration only after history, fingerprints and dirty state agree.
+// Returns [can apply next, next available version, pending count, changed fingerprints]. This preflight consumes an exported history and executes no SQL.
+pub fn bittern_preflight(available: vector, applied: vector, expected: vector, actual: vector, dirty: f64) -> vector {
+    if !bittern_counts(available) { return []; }
+    if !bittern_counts(applied) { return []; }
+    if !bittern_counts(expected) { return []; }
+    if !bittern_counts(actual) { return []; }
+    if !(dirty >= 0.0 && dirty <= 9007199254740991.0 && dirty % 1.0 == 0.0) { return []; }
+    let result = bittern_compute(available, applied, expected, actual, dirty);
+    if !bittern_finite(result) { return []; }
+    result
+}

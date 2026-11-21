@@ -1,0 +1,16 @@
+use bittern;
+
+fn main() {
+    let available = [1, 2, 5];
+    let applied = [1, 2];
+    let expected = [10, 20];
+    let actual = [10, 20];
+    let dirty = 0.0;
+    let result = bittern_preflight(available, applied, expected, actual, dirty);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
