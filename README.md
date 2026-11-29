@@ -6,6 +6,9 @@ Plan the next migration only after history, fingerprints and dirty state agree. 
 
 A version number can match even when a previous migration changed. Check the applied prefix and recorded fingerprints before planning the next step. [Flyway, schema history table](https://documentation.red-gate.com/flyway/flyway-concepts/migrations/flyway-schema-history-table)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-bittern](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-bittern.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-bittern)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-bittern** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-bittern-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/bittern#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bittern-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bittern-starter-0.1.0.zip)
