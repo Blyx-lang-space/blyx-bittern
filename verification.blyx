@@ -1,0 +1,42 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use bittern;
+
+fn bittern_verification_matches(actual: vector, expected: vector) -> bool {
+    if len(actual) != len(expected) { return false; }
+    let mut i = 0;
+    while i < len(expected) {
+        let delta = at(actual, i) - at(expected, i);
+        let limit = 0.000000001 + 0.000000001 * at(expected, i) * at(expected, i) / (1.0 + at(expected, i) * at(expected, i));
+        if !(delta >= -limit && delta <= limit) { return false; }
+        i += 1;
+    }
+    true
+}
+
+pub fn bittern_verify_install() -> i64 {
+    let infinity = 1.0e300 * 1.0e300;
+    if !(bittern_verification_matches(bittern_preflight([1, 2, 5], [1, 2], [10, 20], [10, 20], 0.0), [1, 5, 1, 0])) { return 1; }
+    if !(bittern_verification_matches(bittern_preflight([1, 2], [1], [4], [7], 0.0), [0, 2, 1, 1])) { return 2; }
+    if !(bittern_verification_matches(bittern_preflight([3], [], [], [], 1.0), [0, 3, 1, 0])) { return 3; }
+    if !(bittern_verification_matches(bittern_preflight([1, 2], [2], [1], [1], 0.0), [])) { return 4; }
+    if !(bittern_verification_matches(bittern_preflight([infinity], [1, 2], [10, 20], [10, 20], 0.0), [])) { return 5; }
+    if !(bittern_verification_matches(bittern_preflight([1, 2, 5], [infinity], [10, 20], [10, 20], 0.0), [])) { return 6; }
+    if !(bittern_verification_matches(bittern_preflight([1, 2, 5], [1, 2], [infinity], [10, 20], 0.0), [])) { return 7; }
+    if !(bittern_verification_matches(bittern_preflight([1, 2, 5], [1, 2], [10, 20], [infinity], 0.0), [])) { return 8; }
+    if !(bittern_verification_matches(bittern_preflight([1, 2, 5], [1, 2], [10, 20], [10, 20], infinity), [])) { return 9; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn bittern_check_name(code: i64) -> str {
+    if code == 1 { return "bittern_preflight([1, 2, 5], [1, 2], [10, 20], [10, 20], 0.0) should match [1, 5, 1, 0]"; }
+    if code == 2 { return "bittern_preflight([1, 2], [1], [4], [7], 0.0) should match [0, 2, 1, 1]"; }
+    if code == 3 { return "bittern_preflight([3], [], [], [], 1.0) should match [0, 3, 1, 0]"; }
+    if code == 4 { return "bittern_preflight([1, 2], [2], [1], [1], 0.0) should match []"; }
+    if code == 5 { return "bittern_preflight([infinity], [1, 2], [10, 20], [10, 20], 0.0) should match []"; }
+    if code == 6 { return "bittern_preflight([1, 2, 5], [infinity], [10, 20], [10, 20], 0.0) should match []"; }
+    if code == 7 { return "bittern_preflight([1, 2, 5], [1, 2], [infinity], [10, 20], 0.0) should match []"; }
+    if code == 8 { return "bittern_preflight([1, 2, 5], [1, 2], [10, 20], [infinity], 0.0) should match []"; }
+    if code == 9 { return "bittern_preflight([1, 2, 5], [1, 2], [10, 20], [10, 20], infinity) should match []"; }
+    ""
+}
