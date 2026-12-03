@@ -1,0 +1,50 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use bittern;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn bittern_batch_header() -> str { "available\tapplied\texpected\tactual\tdirty" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn bittern_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 5 { return [-1]; }
+    let raw_available = text_trim(args_at(fields, 0));
+    let available = batch_numbers(raw_available);
+    if len(available) == 0 && raw_available != "[]" { return [1]; }
+    let raw_applied = text_trim(args_at(fields, 1));
+    let applied = batch_numbers(raw_applied);
+    if len(applied) == 0 && raw_applied != "[]" { return [2]; }
+    let raw_expected = text_trim(args_at(fields, 2));
+    let expected = batch_numbers(raw_expected);
+    if len(expected) == 0 && raw_expected != "[]" { return [3]; }
+    let raw_actual = text_trim(args_at(fields, 3));
+    let actual = batch_numbers(raw_actual);
+    if len(actual) == 0 && raw_actual != "[]" { return [4]; }
+    let raw_dirty = text_trim(args_at(fields, 4));
+    if !text_is_number(raw_dirty) { return [5]; }
+    let dirty = text_number(raw_dirty);
+    let result = bittern_preflight(available, applied, expected, actual, dirty);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}

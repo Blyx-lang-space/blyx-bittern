@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(bittern_batch_header());
+    println!(bittern_batch_record("1,2,5\t1,2\t10,20\t10,20\t0.0"));
+    println!(bittern_batch_record("1,2\t1\t4\t7\t0.0"));
+}
