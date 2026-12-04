@@ -1,0 +1,3 @@
+trace_id	dirty	actual	expected	applied	available
+request-42	0.0	10,20	10,20	1,2	1,2,5
+request-42	0.0	7	4	1	1,2
